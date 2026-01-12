@@ -1,16 +1,22 @@
-# EKS Fargate Profile - Nginx Deployment
+# EKS Fargate Profile - Nginx Deployment 🚀
+
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
+![EKS](https://img.shields.io/badge/Amazon%20EKS-FF9900?style=for-the-badge&logo=amazon-eks&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Fargate](https://img.shields.io/badge/AWS%20Fargate-FF9900?style=for-the-badge&logo=aws-fargate&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
 
 Configuration for running nginx in AWS EKS using Fargate profile.
 
-## Description
+## 📖 Description
 
 This project contains a Kubernetes manifest for deploying an nginx service in an EKS cluster via AWS Fargate. Fargate allows running containers without managing EC2 instances.
 
-## Files
+## 📁 Files
 
 - `nginx-config.yaml` - Deployment and Service manifest
 
-## What's Inside
+## 📦 What's Inside
 
 ### Deployment
 - **Namespace**: `dev`
@@ -25,14 +31,14 @@ This project contains a Kubernetes manifest for deploying an nginx service in an
 - **Port**: 80
 - **Protocol**: TCP
 
-## Prerequisites
+## ✅ Prerequisites
 
 1. AWS EKS cluster
 2. Fargate profile configured for namespace `dev` with selector `profile: fargate`
 3. kubectl configured to work with the cluster
 4. AWS Load Balancer Controller (for LoadBalancer creation)
 
-## Usage
+## 🚀 Usage
 
 ### 1. Create namespace (if it doesn't exist)
 
@@ -76,7 +82,7 @@ NGINX_URL=$(kubectl get svc nginx -n dev -o jsonpath='{.status.loadBalancer.ingr
 curl http://$NGINX_URL
 ```
 
-## Cleanup
+## 🧹 Cleanup
 
 Delete all resources:
 
@@ -84,14 +90,14 @@ Delete all resources:
 kubectl delete -f nginx-config.yaml
 ```
 
-## Notes
+## 📝 Notes
 
 - Pods are automatically placed on Fargate due to the `profile: fargate` label
 - LoadBalancer may take a few minutes to initialize
 - Fargate charges for vCPU and memory used by pods
 - Each Fargate pod runs in an isolated environment
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 If pods are not starting:
 
